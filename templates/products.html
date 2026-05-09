@@ -1,0 +1,9 @@
+<h1>Все товары</h1>
+<hr>
+{% for i in products %}
+    <p>Название: {{ i.name }}</p>
+    <p>Цена: {{ i.price }}</p>
+    <p>Категория: {{ i.category }}</p>
+<hr>
+<a href="{% url 'category_list' %}">Назад к категориям</a>
+{% endfor %}

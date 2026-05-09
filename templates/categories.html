@@ -1,0 +1,13 @@
+<h1>Категории</h1>
+<ul>
+    {% for i in categories %}
+        <li>
+            <a href="{% url 'category_products' i.id %}">
+                {{ i.name }}
+            </a>
+        </li>
+
+    {% empty %}
+        <p>Категорий нет</p>
+    {% endfor %}
+</ul>
