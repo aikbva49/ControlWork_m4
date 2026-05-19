@@ -1,0 +1,12 @@
+<h1>Сохранение фильма</h1>
+<hr>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <hr>
+    <button type="submit">Сохранить</button>
+</form>
+
+<hr>
+<p><a href="{% url 'film_list_view' %}">Отмена</a></p>

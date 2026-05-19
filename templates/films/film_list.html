@@ -1,0 +1,70 @@
+<h1>Каталог фильмов</h1>
+<hr>
+
+{% if user.is_authenticated %}
+    <p>Привет, {{ user.username }}!</p>
+    <p>
+        <a href="{% url 'film_create_view' %}">Добавить фильм</a> | 
+        <a href="{% url 'vip_booking_view' %}">Забронировать VIP место</a>
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+    </form>
+{% else %}
+    <p>
+        <a href="{% url 'login_view' %}">Войти</a> | 
+        <a href="{% url 'register_view' %}">Регистрация</a>
+    </p>
+{% endif %}
+<hr>
+
+<form method="get">
+    <p>
+        <input type="text" name="search" placeholder="Поиск по названию..." value="{{ request.GET.search }}">
+        <button type="submit">Найти</button>
+    </p>
+</form>
+<hr>
+
+<h1>Жанры</h1>
+<ul>
+    {% for i in genres %}
+        <li>
+            <a href="{% url 'film_list_view' %}?genre={{ i.id }}">
+                {{ i.name }}
+            </a>
+        </li>
+    {% empty %}
+        <p>Жанров нет</p>
+    {% endfor %}
+    <li><a href="{% url 'film_list_view' %}">Все жанры</a></li>
+</ul>
+<hr>
+
+<h1>Все фильмы</h1>
+<hr>
+<ul>
+    {% for i in films %}
+        <li>
+            <p>
+                Название: 
+                <a href="{% url 'film_detail_view' i.pk %}">
+                    {{ i.title }}
+                </a>
+            </p>
+            <p>Год выпуска: {{ i.release_year }}</p>
+            <p>Рейтинг: {{ i.rating }}</p>
+            
+            {% if user.is_authenticated %}
+                <p>
+                    <a href="{% url 'film_update_view' i.pk %}">Редактировать</a> | 
+                    <a href="{% url 'film_delete_view' i.pk %}">Удалить</a>
+                </p>
+            {% endif %}
+        </li>
+        <hr>
+    {% empty %}
+        <p>Фильмов нет</p>
+    {% endfor %}
+</ul>

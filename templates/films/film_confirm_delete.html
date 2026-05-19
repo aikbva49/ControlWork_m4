@@ -1,0 +1,12 @@
+<h1>Удаление фильма</h1>
+<hr>
+
+<p>Вы уверены, что хотите удалить фильм "{{ object.title }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+</form>
+
+<hr>
+<p><a href="{% url 'film_list_view' %}">Отмена</a></p>

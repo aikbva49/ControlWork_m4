@@ -1,0 +1,47 @@
+<h1>Фильм: {{ film.title }}</h1>
+<hr>
+
+{% if film.poster %}
+    <p><img src="{{ film.poster.url }}" alt="{{ film.title }}" style="max-width: 300px;"></p>
+{% endif %}
+
+<p>Описание: {{ film.description }}</p>
+<p>Режиссер: {{ film.director }}</p>
+<p>Жанры: 
+    {% for g in film.genres.all %}
+        {{ g.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+<p>Год выпуска: {{ film.release_year }}</p>
+<p>Длительность: {{ film.duration }} мин.</p>
+<p>Страна: {{ film.country }}</p>
+<p>Рейтинг: {{ film.rating }}</p>
+<p>Дата добавления: {{ film.created_at }}</p>
+<hr>
+
+<h2>Комментарии к фильму</h2>
+<ul>
+    {% for i in comments %}
+        <li>
+            <p><strong>{{ i.author.username }}</strong> ({{ i.created_at }}):</p>
+            <p>{{ i.text }}</p>
+        </li>
+        <hr>
+    {% empty %}
+        <p>Комментариев пока нет. Станьте первым!</p>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+    <h3>Оставить комментарий</h3>
+    <form method="post" action="{% url 'comment_create_view' film.id %}">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+{% else %}
+    <p><a href="{% url 'login_view' %}">Войдите</a>, чтобы оставлять комментарии.</p>
+{% endif %}
+
+<hr>
+<p><a href="{% url 'film_list_view' %}">Назад к списку фильмов</a></p>

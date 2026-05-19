@@ -1,0 +1,18 @@
+<h1>Бронирование VIP места</h1>
+<hr>
+
+{% if form.non_field_errors %}
+    {% for error in form.non_field_errors %}
+        <p>Ошибка: {{ error }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <hr>
+    <button type="submit">Забронировать</button>
+</form>
+
+<hr>
+<p><a href="{% url 'film_list_view' %}">Отмена</a></p>

@@ -1,0 +1,13 @@
+<h1>Регистрация нового пользователя</h1>
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <hr>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+
+<hr>
+<p>Уже есть аккаунт? <a href="{% url 'login_view' %}">Войти</a></p>
+<p><a href="{% url 'film_list_view' %}">На главную</a></p>
